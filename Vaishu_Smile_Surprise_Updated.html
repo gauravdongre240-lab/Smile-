@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe8f0">
+<title>For Vaishu ♡</title>
+<style>
+:root{--pink:#ff78a5;--deep:#a93668;--ink:#63364b;--cream:#fff9f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0f5,#f9e3f0 48%,#fff8ed);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:760px;margin:auto;padding:18px 15px 42px;position:relative}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.pill{background:#ffffffb8;border:1px solid #fff;border-radius:99px;padding:8px 15px;font-size:13px;letter-spacing:.3px}
+h1{font-family:Georgia,serif;font-size:clamp(48px,12vw,82px);line-height:1;margin:20px 0 12px;color:var(--deep);font-weight:600}
+.sub{font-size:17px;max-width:490px;line-height:1.7;margin:0 auto 23px}
+button{border:0;border-radius:99px;background:linear-gradient(120deg,#ff83aa,#e95d91);color:white;padding:13px 20px;font-size:15px;font-weight:700;box-shadow:0 9px 22px #d85b873b;cursor:pointer;margin:5px}
+button:active{transform:scale(.97)}
+button.secondary{background:#fff;color:var(--deep);border:1px solid #f4c8d8;box-shadow:none}
+.heart{font-size:34px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+section{background:#ffffffc9;border:1px solid #fff;border-radius:25px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #a94c6c12}
+h2{font-family:Georgia,serif;color:var(--deep);font-size:27px;margin:0 0 10px}
+p{line-height:1.72}
+.note{font-size:17px;text-align:center}
+.small{font-size:13px;color:#987082}
+.surprise{display:none;text-align:center;font-family:Georgia,serif;font-size:23px;color:var(--deep);padding:15px 5px;line-height:1.5}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.photo-grid img{width:100%;height:190px;object-fit:cover;border-radius:16px;background:#f8dce7}
+.upload{display:inline-block;margin-top:8px;color:var(--deep);font-size:14px;font-weight:650}
+input[type=file]{max-width:100%;font-size:13px;margin-top:8px}
+audio{width:100%;margin-top:12px}
+.gift{display:none;text-align:center;background:#fff1f6;border-radius:18px;padding:18px;margin-top:12px}
+.gift .big{font-size:42px}
+footer{text-align:center;font-size:13px;color:#986579;padding:20px}
+.bubble{position:fixed;bottom:-30px;z-index:-1;opacity:.48;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:430px){section{padding:19px}.photo-grid img{height:155px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="pill">a tiny little happy place, just for you ✨</div>
+  <div class="heart">💗</div>
+  <h1>Hey Vaishu!</h1>
+  <p class="sub">Suna hai aaj smile thodi chhutti par hai…<br>toh uske liye ek chhota sa welcome-back surprise! 🥰</p>
+  <button onclick="document.getElementById('little-note').scrollIntoView({behavior:'smooth'})">Open your little surprise 🎀</button>
+  <p class="small">No pressure to smile… bas thoda sa pyaar aur fun. ♡</p>
+ </header>
+
+ <section id="little-note">
+  <h2>Ek chhoti si baat… 🌷</h2>
+  <p class="note">Madam, aapki smile genuinely bahut pyaari hai. Lekin aaj smile karna compulsory nahi hai — bas khud ka thoda extra khayal rakhna. 😌</p>
+  <p class="note">Aaj ka mission: favourite snack, thoda rest, aur duniya ki tension se ek mini-break. You deserve lovely moments too. 💕</p>
+ </section>
+
+ <section>
+  <h2>Smile button 😄</h2>
+  <p>Jab mann kare, button dabana. Har baar ek nayi si silly baat milegi!</p>
+  <div style="text-align:center"><button onclick="newLine()">Make me smile ✨</button></div>
+  <div class="surprise" id="surprise" aria-live="polite"></div>
+ </section>
+
+ <section style="text-align:center">
+  <h2>Ek chhota sa gift? 🎁</h2>
+  <p>Is gift ke andar ek secret message chhupa hai. Open karogi?</p>
+  <button onclick="openGift()">Open my gift 💝</button>
+  <div class="gift" id="gift">
+   <div class="big">🧸🌷🍫</div>
+   <p class="note">Surprise! Ek virtual teddy, flowers aur chocolate — teeno tumhare. Aur jab real wali chocolate chahiye ho, bas hint de dena. 😋</p>
+   <p style="font-family:Georgia,serif;color:#a93668">You make ordinary days a little brighter. ♡</p>
+  </div>
+ </section>
+
+ <section>
+  <h2>Little memories 📸</h2>
+  <p>Yahan apni favourite photos choose kar lo. Photos isi browser mein dikhengi; kahin upload nahi hoti.</p>
+  <label class="upload">Choose Vaishu's photos
+   <input type="file" id="photos" accept="image/*" multiple>
+  </label>
+  <div class="photo-grid" id="gallery">
+   <div style="grid-column:1/-1;text-align:center;padding:24px;background:#fff4f7;border-radius:16px">Your favourite memories will appear here 💞</div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Thodi si music therapy 🎶</h2>
+  <p>Ek soft, original chime tune suno — ya apne phone se Vaishu ka favourite song choose kar lo. Music play karne ke liye button tap karna hoga.</p>
+  <div style="text-align:center">
+   <button id="tuneBtn" onclick="toggleTune()">Play soft little tune ♪</button>
+   <button class="secondary" onclick="stopTune()">Stop music</button>
+  </div>
+  <p class="small">Apna song chalana ho toh neeche audio file select kar sakte ho.</p>
+  <input type="file" id="music" accept="audio/*">
+  <audio id="player" controls style="display:none"></audio>
+ </section>
+
+ <section style="text-align:center">
+  <div style="font-size:32px">🧸💐</div>
+  <h2>One last thing…</h2>
+  <p class="note">Aaj sab kuch perfect hona zaroori nahi. Bas apna khayal rakhna, paani peena, aur apne aap ko thoda pyaar dena. Smile aaye toh bonus… nahi aaye toh bhi bilkul okay. Deal? 🤝💗</p>
+  <p style="font-family:Georgia,serif;font-size:20px;color:#a93668">Made with a little bit of care, just for Vaishu ♡</p>
+ </section>
+ <footer>Sending you a pocketful of sunshine ☀️</footer>
+</div>
+
+<script>
+const lines=[
+"Breaking news: Vaishu officially deserves a snack break. 📰🍓",
+"Reminder: Paani piyo, shoulders relax karo, aur duniya ko 2 minute wait karwao. 😌",
+"Vaishu ka fan club open hai… founder aur biggest fan: main. 🙋‍♂️💕",
+"Today's tiny challenge: ek deep breath lo aur apni favourite silly face banao. 😜",
+"Alert! Aapki cuteness ka level phone ki brightness se bhi zyada hai. ✨",
+"Official permission: Aaj thoda lazy hona allowed hai. 😎",
+"Ek virtual hug delivery par hai… receiving arms ready? 🤗"
+];
+let last=-1;
+function newLine(){
+ let n;do{n=Math.floor(Math.random()*lines.length)}while(n===last);last=n;
+ const el=document.getElementById('surprise');el.textContent=lines[n];el.style.display='block';
+}
+function openGift(){document.getElementById('gift').style.display='block';}
+document.getElementById('photos').addEventListener('change',e=>{
+ const g=document.getElementById('gallery');g.innerHTML='';
+ [...e.target.files].forEach(f=>{
+  if(!f.type.startsWith('image/'))return;
+  const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt='Vaishu memory';g.appendChild(img);
+ });
+ if(!g.children.length)g.textContent='No photos selected yet 💞';
+});
+let audioCtx=null,oscillators=[],tuneTimer=null,tuneOn=false;
+const notes=[523.25,659.25,783.99,659.25,587.33,659.25,523.25,392.00];
+function playNote(freq,when){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,when);
+ gain.gain.exponentialRampToValueAtTime(0.075,when+0.035);gain.gain.exponentialRampToValueAtTime(0.0001,when+0.42);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+0.44);
+}
+function toggleTune(){
+ if(tuneOn){stopTune();return;}
+ const player=document.getElementById('player');if(player.src)player.pause();
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){alert('Is browser mein built-in tune supported nahi hai. Apna song select kar sakte ho.');return;}
+ audioCtx=audioCtx||new AC();audioCtx.resume();tuneOn=true;
+ document.getElementById('tuneBtn').textContent='Pause soft little tune ♪';
+ let i=0;
+ const playLoop=()=>{if(!tuneOn)return;playNote(notes[i%notes.length],audioCtx.currentTime);i++;tuneTimer=setTimeout(playLoop,480);};
+ playLoop();
+}
+function stopTune(){tuneOn=false;clearTimeout(tuneTimer);document.getElementById('tuneBtn').textContent='Play soft little tune ♪';}
+document.getElementById('music').addEventListener('change',e=>{
+ const f=e.target.files[0];if(f){stopTune();const p=document.getElementById('player');p.src=URL.createObjectURL(f);p.style.display='block';p.play().catch(()=>{});}
+});
+for(let i=0;i<18;i++){
+ const b=document.createElement('div');b.className='bubble';b.textContent=['♡','✿','♥','✧'][i%4];
+ b.style.left=(Math.random()*100)+'vw';b.style.animationDuration=(10+Math.random()*13)+'s';
+ b.style.animationDelay=(-Math.random()*18)+'s';b.style.fontSize=(15+Math.random()*23)+'px';document.body.appendChild(b);
+}
+</script>
+</body>
+</html>
