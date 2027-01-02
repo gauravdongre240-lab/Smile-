@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192b3a">
+<title>Vaishu's Little Happy Café ☕</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;
+font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f8f2e9;
+background:radial-gradient(circle at 15% 10%,#42606a 0,transparent 30%),linear-gradient(145deg,#142532,#263b45 55%,#3e4b4b)}
+.wrap{width:min(100%,480px)} .top{display:flex;justify-content:space-between;align-items:center;color:#d9c9a8;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 4px 13px}
+.card{background:#f8f1e6;color:#283941;border-radius:28px;padding:25px 22px;box-shadow:0 25px 70px #0005;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #d8c9b0;border-radius:50%;right:-85px;top:-75px}
+h1{font-family:Georgia,serif;font-size:34px;line-height:1.08;margin:5px 0 8px;color:#25414a}
+.intro{color:#718084;font-size:14px;margin:0 0 20px}
+.counter{display:flex;gap:8px;margin:0 0 19px}.pill{background:#e8e0d1;border-radius:20px;padding:7px 11px;font-size:11px;color:#5a6969}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid #ded4c3;border-radius:17px;padding:13px 10px;background:#fffaf1;text-align:left;cursor:pointer;color:#2d4148;min-height:94px}
+.item:active{transform:scale(.98)} .emoji{font-size:24px;display:block;margin-bottom:7px}.item b{font-size:13px}.item small{display:block;color:#89918c;font-size:11px;margin-top:3px}
+.receipt{margin-top:15px;background:#e9e2d5;border-radius:17px;padding:16px;min-height:126px;position:relative}
+.receipt:before{content:"TODAY'S SPECIAL";display:block;font-size:10px;letter-spacing:2px;color:#8b806c;margin-bottom:9px}
+#message{font-family:Georgia,serif;font-size:19px;line-height:1.45;color:#31464a}
+#hint{font-size:11px;color:#7d8984;margin-top:8px}
+.bottom{text-align:center;color:#c7c4b4;font-size:12px;margin:15px 8px 0}
+.stamp{display:inline-block;border:1px dashed #b6a98e;border-radius:50%;padding:10px;color:#8a7654;font-size:11px;transform:rotate(-9deg);margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.card{animation:arrive .5s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="top"><span>☕ A tiny place for you</span><span>Since today</span></div>
+ <section class="card">
+  <div style="font-size:34px">🥐 ☕</div>
+  <h1>Vaishu's<br>Little Happy Café</h1>
+  <p class="intro">Aaj ki duniya thodi slow. Yahan sirf achhi vibes milengi. 🌿</p>
+  <div class="counter"><span class="pill">OPEN JUST FOR YOU</span><span class="pill">NO BAD MOOD RULES</span></div>
+  <p style="font-size:13px;color:#687777;margin:0 0 10px">Apna chhota sa mood-menu choose karo:</p>
+  <div class="menu">
+   <button class="item" onclick="serve('cozy')"><span class="emoji">🧸</span><b>Cozy corner</b><small>Thoda sukoon</small></button>
+   <button class="item" onclick="serve('giggle')"><span class="emoji">🍓</span><b>Sweet break</b><small>Thodi si masti</small></button>
+   <button class="item" onclick="serve('boost')"><span class="emoji">🌻</span><b>Sunshine shot</b><small>Positive energy</small></button>
+   <button class="item" onclick="serve('surprise')"><span class="emoji">🎁</span><b>Chef's surprise</b><small>Random happy note</small></button>
+  </div>
+  <div class="receipt" aria-live="polite">
+   <div id="message">Hello Vaishu! Aaj tumhare liye ek table reserve hai — window ke paas, sunshine ke saath. ☀️</div>
+   <div id="hint">Kisi bhi menu card par tap karo…</div>
+  </div>
+  <div style="text-align:center"><span class="stamp">MADE WITH<br>A LITTLE CARE ♡</span></div>
+ </section>
+ <p class="bottom">Yahan kuch prove nahi karna, bas ek chhota sa break lena hai. 🤍</p>
+</main>
+<script>
+const notes={
+cozy:[
+["Aaj kuch solve karna zaroori nahi. Thoda rest bhi productive hota hai. 🌿","Your cozy corner is ready."],
+["Ek deep breath, thoda sa paani, aur apne liye 5 minute. You deserve that. ☁️","Slow moments count too."],
+["Aaj khud se waise hi pyaar se baat karna jaise apne favourite person se karti ho. 🤍","A little kindness, served warm."]
+],
+giggle:[
+["Breaking news: Vaishu ko officially cute vibes spread karne ka licence mil gaya hai. 🍓","Source: Café ke highly qualified teddy bear."],
+["Aaj ki special dessert: 2 spoons smile, 1 pinch silly thoughts, unlimited sprinkles. 🍰","Zero calories of seriousness."],
+["Agar smile ek subject hota, toh tum uski favourite topper hoti. 😄","The café jury has decided."]
+],
+boost:[
+["Tumhe har waqt strong ya cheerful rehne ki zaroorat nahi. Tum already enough ho. 🌻","A little sunshine, just for today."],
+["Chhote steps bhi progress hote hain. Apni pace par chalo. ✨","No race. Your own rhythm."],
+["Aaj ka reminder: tumhare andar bahut saari achhi cheezein hain. 💛","Keep your sparkle, quietly."]
+],
+surprise:[
+["Secret menu item: ek invisible high-five aur ek extra-large good wish. 🙌","The chef says: you've got this."],
+["Tumhare naam ek chhoti si wish — aaj koi achhi si baat tumhe unexpectedly khush kar de. 💌","Freshly prepared."],
+["Café ka golden rule: Vaishu ki smile important hai, par uska sukoon bhi utna hi. 🌷","Always served with care."]
+]};
+function serve(type){const a=notes[type];const n=a[Math.floor(Math.random()*a.length)];document.getElementById('message').textContent=n[0];document.getElementById('hint').textContent=n[1]}
+</script>
+</body>
+</html>
